@@ -84,6 +84,6 @@ fans, argb, keyboard, mouse
 
 ## Links
 
-- Repository: https://github.com/dominic25/MacroDeck.OpenRGB
-- Support: https://github.com/dominic25/MacroDeck.OpenRGB/issues
+- Repository: https://github.com/dominic25/ItaiMarom.OpenRgbPlugin
+- Support: https://github.com/dominic25/ItaiMarom.OpenRgbPlugin/issues
 - Store: https://macro-deck.app/store/com.itaimarom.openrgb
