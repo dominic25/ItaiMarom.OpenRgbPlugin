@@ -153,6 +153,10 @@ dominant colour of the current track, and the plugin follows that value.
 - The plugin does not launch OpenRGB for you; OpenRGB has to be running with its SDK server enabled.
 - Segment targeting writes the whole device's LED frame with the segment replaced, which every device
   that supports direct mode handles, but it is one packet per change.
+- A generated folder of devices and preset colours is **not** shipped. Macro Deck 3's plugin API has
+  no folder-view provider (`IFolderViewProvider` is absent from `MacroDeck.Sdk` 3.0.5), so there is
+  nothing to implement against; every device, zone and segment is instead offered by the action
+  parameters themselves. Add it back when the SDK grows the interface.
 
 ## Building
 
