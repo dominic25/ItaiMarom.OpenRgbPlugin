@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- The default-language file. Every translation is checked against it and the fallback chain ends
+       here, so it is required even for a plugin that ships one language. Add a language by adding
+       Localization/Strings.<culture>.resx beside it (Strings.de.resx, Strings.pt-BR.resx).
+       A dotted key becomes a nested class: Actions.SetColor.Name is Strings.Actions.SetColor.Name(). -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Actions.LoadProfile.Name" xml:space="preserve">
+    <value>Load OpenRGB profile</value>
+  </data>
+  <data name="Actions.LoadProfile.Description" xml:space="preserve">
+    <value>Loads a saved OpenRGB profile on the selected server.</value>
+  </data>
+  <data name="Actions.LoadProfile.Profile.Label" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Actions.LoadProfile.Profile.Description" xml:space="preserve">
+    <value>The OpenRGB profile to load.</value>
+  </data>
+  <data name="Actions.LoadProfile.Profile.Placeholder" xml:space="preserve">
+    <value>Pick a profile</value>
+  </data>
+  <data name="Actions.LoadProfile.NoProfile" xml:space="preserve">
+    <value>Select an OpenRGB profile.</value>
+  </data>
+  <data name="Actions.CycleProfiles.Name" xml:space="preserve">
+    <value>Cycle OpenRGB profiles</value>
+  </data>
+  <data name="Actions.CycleProfiles.Description" xml:space="preserve">
+    <value>Loads the next profile of a chosen subset and wraps around at the end.</value>
+  </data>
+  <data name="Actions.CycleProfiles.Profiles.Label" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Actions.CycleProfiles.Profiles.Description" xml:space="preserve">
+    <value>The profiles to cycle through, in order. Leaves it empty to cycle every profile on the server.</value>
+  </data>
+  <data name="Actions.SaveProfile.Name" xml:space="preserve">
+    <value>Save OpenRGB profile</value>
+  </data>
+  <data name="Actions.SaveProfile.Description" xml:space="preserve">
+    <value>Saves the current lighting state into an OpenRGB profile.</value>
+  </data>
+  <data name="Actions.SaveProfile.ProfileName.Label" xml:space="preserve">
+    <value>Profile name</value>
+  </data>
+  <data name="Actions.SaveProfile.ProfileName.Description" xml:space="preserve">
+    <value>An existing profile to overwrite, or a new name.</value>
+  </data>
+  <data name="Actions.SaveProfile.ProfileName.Placeholder" xml:space="preserve">
+    <value>My profile</value>
+  </data>
+  <data name="Actions.ToggleLights.Name" xml:space="preserve">
+    <value>Toggle OpenRGB lights</value>
+  </data>
+  <data name="Actions.ToggleLights.Description" xml:space="preserve">
+    <value>Turns the targeted lights off and restores what they were showing on the next press.</value>
+  </data>
+  <data name="Actions.ToggleLights.Fade.Label" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Actions.ToggleLights.Fade.Description" xml:space="preserve">
+    <value>How long the change takes. Zero switches instantly.</value>
+  </data>
+  <data name="Actions.SetColor.Name" xml:space="preserve">
+    <value>Set OpenRGB color</value>
+  </data>
+  <data name="Actions.SetColor.Description" xml:space="preserve">
+    <value>Paints the targeted lights with one colour.</value>
+  </data>
+  <data name="Actions.SetColor.Color.Label" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Actions.SetColor.Color.Description" xml:space="preserve">
+    <value>The colour to apply.</value>
+  </data>
+  <data name="Actions.SetColor.Fade.Label" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Actions.SetColor.Fade.Description" xml:space="preserve">
+    <value>How long the transition takes. Zero switches instantly.</value>
+  </data>
+  <data name="Actions.SetMode.Name" xml:space="preserve">
+    <value>Set OpenRGB mode</value>
+  </data>
+  <data name="Actions.SetMode.Description" xml:space="preserve">
+    <value>Activates an effect mode on a device, with optional brightness, speed and direction.</value>
+  </data>
+  <data name="Actions.SetMode.Mode.Label" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Actions.SetMode.Mode.Description" xml:space="preserve">
+    <value>The hardware effect to activate.</value>
+  </data>
+  <data name="Actions.SetMode.Mode.Placeholder" xml:space="preserve">
+    <value>Pick a mode</value>
+  </data>
+  <data name="Actions.SetMode.Brightness.Label" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Actions.SetMode.Brightness.Description" xml:space="preserve">
+    <value>Leave untouched to keep the mode&#x27;s own brightness.</value>
+  </data>
+  <data name="Actions.SetMode.Speed.Label" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Actions.SetMode.Speed.Description" xml:space="preserve">
+    <value>Leave untouched to keep the mode&#x27;s own speed.</value>
+  </data>
+  <data name="Actions.SetMode.Direction.Label" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="Actions.SetMode.Direction.Description" xml:space="preserve">
+    <value>Only effect modes that support a direction use it.</value>
+  </data>
+  <data name="Actions.SetMode.Color.Label" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Actions.SetMode.Color.Description" xml:space="preserve">
+    <value>Optional colour for the mode. Modes that take one colour use it as their only colour.</value>
+  </data>
+  <data name="Actions.FlashAlert.Name" xml:space="preserve">
+    <value>Flash OpenRGB alert</value>
+  </data>
+  <data name="Actions.FlashAlert.Description" xml:space="preserve">
+    <value>Flashes a colour a few times without blocking the deck, then restores the previous look.</value>
+  </data>
+  <data name="Actions.FlashAlert.Color.Label" xml:space="preserve">
+    <value>Flash color</value>
+  </data>
+  <data name="Actions.FlashAlert.Color.Description" xml:space="preserve">
+    <value>The colour the alert flashes.</value>
+  </data>
+  <data name="Actions.FlashAlert.Duration.Label" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Actions.FlashAlert.Duration.Description" xml:space="preserve">
+    <value>The total time the alert runs.</value>
+  </data>
+  <data name="Actions.FlashAlert.Pulses.Label" xml:space="preserve">
+    <value>Pulses</value>
+  </data>
+  <data name="Actions.FlashAlert.Pulses.Description" xml:space="preserve">
+    <value>How many times the colour flashes.</value>
+  </data>
+  <data name="Actions.RescanDevices.Name" xml:space="preserve">
+    <value>Rescan OpenRGB devices</value>
+  </data>
+  <data name="Actions.RescanDevices.Description" xml:space="preserve">
+    <value>Asks OpenRGB to detect newly connected USB and ARGB devices.</value>
+  </data>
+  <data name="Parameters.Server.Label" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Parameters.Server.Description" xml:space="preserve">
+    <value>The OpenRGB server to talk to. Leave empty for the first connected one.</value>
+  </data>
+  <data name="Parameters.Scope.Label" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="Parameters.Scope.Description" xml:space="preserve">
+    <value>Whether the action targets every device on the server, one device, one zone or one segment.</value>
+  </data>
+  <data name="Parameters.Device.Label" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="Parameters.Device.Description" xml:space="preserve">
+    <value>The OpenRGB device to target.</value>
+  </data>
+  <data name="Parameters.Device.Placeholder" xml:space="preserve">
+    <value>Pick a device</value>
+  </data>
+  <data name="Parameters.Zone.Label" xml:space="preserve">
+    <value>Zone</value>
+  </data>
+  <data name="Parameters.Zone.Description" xml:space="preserve">
+    <value>The zone inside the device.</value>
+  </data>
+  <data name="Parameters.Zone.Placeholder" xml:space="preserve">
+    <value>Pick a zone</value>
+  </data>
+  <data name="Parameters.Segment.Label" xml:space="preserve">
+    <value>Segment</value>
+  </data>
+  <data name="Parameters.Segment.Description" xml:space="preserve">
+    <value>The segment inside the zone.</value>
+  </data>
+  <data name="Parameters.Segment.Placeholder" xml:space="preserve">
+    <value>Pick a segment</value>
+  </data>
+  <data name="Parameters.Direction.Label" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="Parameters.Direction.Description" xml:space="preserve">
+    <value>The effect direction.</value>
+  </data>
+  <data name="Options.Scope.All" xml:space="preserve">
+    <value>All devices</value>
+  </data>
+  <data name="Options.Scope.Device" xml:space="preserve">
+    <value>One device</value>
+  </data>
+  <data name="Options.Scope.Zone" xml:space="preserve">
+    <value>One zone</value>
+  </data>
+  <data name="Options.Scope.Segment" xml:space="preserve">
+    <value>One segment</value>
+  </data>
+  <data name="Options.Direction.None" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Options.Direction.Left" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Options.Direction.Right" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Options.Direction.Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="Options.Direction.Down" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="Options.Direction.Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Options.Direction.Vertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Variables.Connected.Name" xml:space="preserve">
+    <value>Connection state</value>
+  </data>
+  <data name="Variables.Connected.Description" xml:space="preserve">
+    <value>True while Macro Deck is connected to an OpenRGB server.</value>
+  </data>
+  <data name="Variables.DeviceCount.Name" xml:space="preserve">
+    <value>Device count</value>
+  </data>
+  <data name="Variables.DeviceCount.Description" xml:space="preserve">
+    <value>How many OpenRGB devices the connected servers report.</value>
+  </data>
+  <data name="Variables.ActiveProfile.Name" xml:space="preserve">
+    <value>Active profile</value>
+  </data>
+  <data name="Variables.ActiveProfile.Description" xml:space="preserve">
+    <value>The profile OpenRGB reports as loaded.</value>
+  </data>
+  <data name="Variables.LightsOn.Name" xml:space="preserve">
+    <value>Lights on</value>
+  </data>
+  <data name="Variables.LightsOn.Description" xml:space="preserve">
+    <value>Whether the targeted lights show any colour. Write false to black the lights out, true to restore them.</value>
+  </data>
+  <data name="Variables.Brightness.Name" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Variables.Brightness.Description" xml:space="preserve">
+    <value>Hardware brightness of every device that scales it. Write a value between 0 and 100.</value>
+  </data>
+  <data name="Variables.Speed.Name" xml:space="preserve">
+    <value>Effect speed</value>
+  </data>
+  <data name="Variables.Speed.Description" xml:space="preserve">
+    <value>Effect speed of every device that has one. Write a value between 0 and 100.</value>
+  </data>
+  <data name="Events.Category" xml:space="preserve">
+    <value>OpenRGB</value>
+  </data>
+  <data name="Events.Connected.Name" xml:space="preserve">
+    <value>OpenRGB connected</value>
+  </data>
+  <data name="Events.Connected.Description" xml:space="preserve">
+    <value>Fires when Macro Deck established a connection to an OpenRGB server.</value>
+  </data>
+  <data name="Events.Disconnected.Name" xml:space="preserve">
+    <value>OpenRGB disconnected</value>
+  </data>
+  <data name="Events.Disconnected.Description" xml:space="preserve">
+    <value>Fires when an OpenRGB server stopped answering.</value>
+  </data>
+  <data name="Events.DevicesChanged.Name" xml:space="preserve">
+    <value>OpenRGB devices changed</value>
+  </data>
+  <data name="Events.DevicesChanged.Description" xml:space="preserve">
+    <value>Fires when OpenRGB reports that devices were added or removed.</value>
+  </data>
+  <data name="Events.ProfileLoaded.Name" xml:space="preserve">
+    <value>OpenRGB profile loaded</value>
+  </data>
+  <data name="Events.ProfileLoaded.Description" xml:space="preserve">
+    <value>Fires when a profile was loaded through Macro Deck.</value>
+  </data>
+  <data name="Events.Profile.Parameter" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Events.Profile.Payload" xml:space="preserve">
+    <value>Profile name</value>
+  </data>
+  <data name="Setup.Server.Title" xml:space="preserve">
+    <value>OpenRGB server</value>
+  </data>
+  <data name="Setup.Server.Description" xml:space="preserve">
+    <value>Macro Deck talks to OpenRGB over its SDK server, which is off until it is started in OpenRGB under SDK Server.</value>
+  </data>
+  <data name="Setup.Server.Host.Label" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="Setup.Server.Host.Description" xml:space="preserve">
+    <value>The machine running OpenRGB. Use 127.0.0.1 for this computer.</value>
+  </data>
+  <data name="Setup.Server.Host.Placeholder" xml:space="preserve">
+    <value>127.0.0.1</value>
+  </data>
+  <data name="Setup.Server.Port.Label" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Setup.Server.Port.Description" xml:space="preserve">
+    <value>The OpenRGB SDK server port. The default is 6742.</value>
+  </data>
+  <data name="Setup.Server.Alias.Label" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Setup.Server.Alias.Description" xml:space="preserve">
+    <value>How this server is called in actions and variables.</value>
+  </data>
+  <data name="Setup.Server.Alias.Placeholder" xml:space="preserve">
+    <value>local</value>
+  </data>
+  <data name="Setup.Server.CannotConnect" xml:space="preserve">
+    <value>Could not connect to OpenRGB at {address}. Start the SDK server in OpenRGB and try again.</value>
+  </data>
+  <data name="Setup.Servers.Title" xml:space="preserve">
+    <value>OpenRGB servers</value>
+  </data>
+  <data name="Setup.Servers.Description" xml:space="preserve">
+    <value>Every server Macro Deck should control, one per line as name|host|port. The first one is the primary server.</value>
+  </data>
+  <data name="Setup.Servers.List.Label" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="Setup.Servers.List.Description" xml:space="preserve">
+    <value>Example: local|127.0.0.1|6742</value>
+  </data>
+  <data name="Setup.Servers.List.Placeholder" xml:space="preserve">
+    <value>local|127.0.0.1|6742</value>
+  </data>
+  <data name="Setup.Servers.Invalid" xml:space="preserve">
+    <value>Each line has to look like name|host|port.</value>
+  </data>
+  <data name="Setup.Title" xml:space="preserve">
+    <value>OpenRGB</value>
+  </data>
+  <data name="Issues.NotConnected.Title" xml:space="preserve">
+    <value>OpenRGB is not reachable</value>
+  </data>
+  <data name="Issues.NotConnected.Description" xml:space="preserve">
+    <value>Macro Deck could not reach the OpenRGB SDK server. Open OpenRGB and enable SDK Server, then start the server.</value>
+  </data>
+  <data name="Issues.NotConnected.Action" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Issues.NotConnected.StillOffline" xml:space="preserve">
+    <value>OpenRGB is still unreachable.</value>
+  </data>
+  <data name="Issues.NotConnected.Retrying" xml:space="preserve">
+    <value>Reconnecting to OpenRGB.</value>
+  </data>
+  <data name="Issues.ProtocolTooOld.Title" xml:space="preserve">
+    <value>OpenRGB protocol is too old</value>
+  </data>
+  <data name="Issues.ProtocolTooOld.Description" xml:space="preserve">
+    <value>This OpenRGB build speaks SDK protocol {version}. Brightness control needs version 3 or newer; update OpenRGB to use it.</value>
+  </data>
+  <data name="Errors.NoServer" xml:space="preserve">
+    <value>No OpenRGB server is configured.</value>
+  </data>
+  <data name="Errors.ServerOffline" xml:space="preserve">
+    <value>OpenRGB at {address} is not reachable.</value>
+  </data>
+  <data name="Errors.NoDevice" xml:space="preserve">
+    <value>That device, zone or segment is not available.</value>
+  </data>
+  <data name="Errors.NoColor" xml:space="preserve">
+    <value>Pick a colour first.</value>
+  </data>
+  <data name="Errors.NoMode" xml:space="preserve">
+    <value>Pick a mode first.</value>
+  </data>
+  <data name="Events.Server.Parameter" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="Events.Devices.Parameter" xml:space="preserve">
+    <value>Device count</value>
+  </data>
+  <data name="Setup.Server.AutoConnect.Label" xml:space="preserve">
+    <value>Connect automatically</value>
+  </data>
+  <data name="Setup.Server.AutoConnect.Description" xml:space="preserve">
+    <value>Keep the connection open while Macro Deck runs and reconnect when OpenRGB restarts.</value>
+  </data>
+  <data name="Actions.StartAmbient.Name" xml:space="preserve">
+    <value>Start album art sync</value>
+  </data>
+  <data name="Actions.StartAmbient.Description" xml:space="preserve">
+    <value>Follows the dominant colour of the playing track&#x27;s artwork and paints it onto the targeted lights.</value>
+  </data>
+  <data name="Actions.StartAmbient.Fade.Label" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Actions.StartAmbient.Fade.Description" xml:space="preserve">
+    <value>How long each track change takes to fade in.</value>
+  </data>
+  <data name="Actions.StopAmbient.Name" xml:space="preserve">
+    <value>Stop album art sync</value>
+  </data>
+  <data name="Actions.StopAmbient.Description" xml:space="preserve">
+    <value>Stops following the artwork colour and leaves the lights as they are.</value>
+  </data>
+  <data name="Variables.AmbientColor.Name" xml:space="preserve">
+    <value>Album art color</value>
+  </data>
+  <data name="Variables.AmbientColor.Description" xml:space="preserve">
+    <value>The colour album art sync last applied to the lights.</value>
+  </data>
+  <data name="Issues.EffectOverrides.Title" xml:space="preserve">
+    <value>An OpenRGB effect is still repainting the lights</value>
+  </data>
+  <data name="Actions.StopEffects.Name" xml:space="preserve">
+    <value>Stop OpenRGB effects</value>
+  </data>
+  <data name="Actions.StopEffects.Description" xml:space="preserve">
+    <value>Stops every effect the OpenRGB Effects Plugin is running, so colours from Macro Deck stay on the LEDs.</value>
+  </data>
+  <data name="Actions.StopEffects.NoPlugin" xml:space="preserve">
+    <value>The OpenRGB server is not running the Effects Plugin.</value>
+  </data>
+  <data name="Actions.StopEffects.Partial" xml:space="preserve">
+    <value>Some effects could not be stopped and still repaint the LEDs: {effects}. The Effects Plugin stops only the first effect with a given name - remove the duplicate page or press Stop all in it.</value>
+  </data>
+  <data name="Actions.ResumeEffects.Name" xml:space="preserve">
+    <value>Restart OpenRGB effects</value>
+  </data>
+  <data name="Actions.ResumeEffects.Description" xml:space="preserve">
+    <value>Starts the effects that Stop OpenRGB effects stopped, restoring the lighting that was running before.</value>
+  </data>
+  <data name="Actions.ResumeEffects.NothingToResume" xml:space="preserve">
+    <value>No effects were stopped by Macro Deck.</value>
+  </data>
+  <data name="Actions.SaveEffectsOffProfile.Name" xml:space="preserve">
+    <value>Save effects-off profile</value>
+  </data>
+  <data name="Actions.SaveEffectsOffProfile.Description" xml:space="preserve">
+    <value>Saves the current OpenRGB state as the profile that Stop OpenRGB effects loads to stop every effect, including pages the effects plugin cannot stop one by one. Press Stop all in the effects plugin first: it refuses to save while an effect runs.</value>
+  </data>
+  <data name="Actions.StopEffects.Profile.Label" xml:space="preserve">
+    <value>Effects-off profile</value>
+  </data>
+  <data name="Actions.StopEffects.Profile.Description" xml:space="preserve">
+    <value>A lighting profile saved while no effect was running. Loading it stops every effect, including the ones the effects plugin cannot stop by name. Leave empty to only stop what can be stopped.</value>
+  </data>
+  <data name="Actions.StopEffects.Profile.Placeholder" xml:space="preserve">
+    <value>Pick a profile</value>
+  </data>
+  <data name="Issues.EffectOverrides.Description" xml:space="preserve">
+    <value>These devices did not keep the colour Macro Deck wrote: {devices}. An effect in the OpenRGB Effects Plugin is repainting them. Stop the effects (Stop OpenRGB effects), or point that action at a profile saved with no effect running - the Effects Plugin stops every page when a lighting profile loads, which is the only global stop it offers.</value>
+  </data>
+  <data name="Actions.SaveEffectsOffProfile.FileMissing" xml:space="preserve">
+    <value>OpenRGB saved the profile, but its file was not found at {path}. Point the OPENRGB_PROFILE_DIR environment variable at OpenRGB's profiles folder.</value>
+  </data>
+  <data name="Actions.SaveEffectsOffProfile.NothingToClear" xml:space="preserve">
+    <value>The saved profile does not contain any effect set to start, so there was nothing to turn off. Check that the OpenRGB Effects Plugin is installed on that server.</value>
+  </data>
+</root>

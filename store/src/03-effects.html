@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+<div class="glow" style="width:900px;height:900px;left:150px;top:-160px"></div>
+
+<div style="position:absolute;left:110px;top:118px">
+  <div class="kicker">Effects, honestly</div>
+  <h1 class="small">Effects stop.<br><span class="accent">Colours stay.</span></h1>
+  <ul class="bullets">
+    <li>The OpenRGB Effects Plugin repaints its LEDs many times a second, so a colour written under a running effect is overwritten before anyone sees it.</li>
+    <li>Its SDK can only stop <b>the first page per effect type</b>, and has no stop-all command at all.</li>
+    <li>So the plugin stops what it can, then switches to an <b>effects-off profile</b> - a profile saved with nothing running, which the Effects Plugin loads as a global stop with every page intact.</li>
+    <li><b>Save effects-off profile</b> builds that profile for you.</li>
+  </ul>
+  <p class="note" style="width:640px">When a device still keeps fewer LEDs than asked for, the button reports it as <b>Name (kept/total)</b> and an issue card names the effect that is fighting back.</p>
+</div>
+
+<div class="strip" style="left:820px;top:430px;width:1010px">
+  <img src="img/row-effects.png" alt="Effects tiles: stop effects, restart effects, save effects-off profile, album art, stop album art">
+</div>
+</body>
+</html>

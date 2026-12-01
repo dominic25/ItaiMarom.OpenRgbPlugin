@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="OpenRGB Plugin">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b3155"/>
+      <stop offset="100%" stop-color="#1b1529"/>
+    </linearGradient>
+    <radialGradient id="well" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#120d1e"/>
+      <stop offset="100%" stop-color="#241b39"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="252" height="252" rx="58" fill="url(#plate)"/>
+  <rect x="2" y="2" width="252" height="252" rx="58" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2"/>
+
+  <circle cx="128" cy="128" r="64" fill="url(#well)"/>
+  <path d="M138.34 22.51 A106.00 106.00 0 0 1 225.13 85.56 L188.48 101.58 A66.00 66.00 0 0 0 134.44 62.31 Z" fill="#ff2d95" fill-opacity="0.13"/><path d="M140.67 24.78 A104.00 104.00 0 0 1 222.26 84.05 L189.63 99.26 A68.00 68.00 0 0 0 136.29 60.51 Z" fill="#ff2d95" fill-opacity="1"/><path d="M231.53 105.24 A106.00 106.00 0 0 1 198.38 207.27 L171.82 177.35 A66.00 66.00 0 0 0 192.46 113.83 Z" fill="#ffb02e" fill-opacity="0.13"/><path d="M230.09 108.16 A104.00 104.00 0 0 1 198.93 204.06 L174.38 177.73 A68.00 68.00 0 0 0 194.75 115.02 Z" fill="#ffb02e" fill-opacity="1"/><path d="M181.64 219.43 A106.00 106.00 0 0 1 74.36 219.43 L94.60 184.93 A66.00 66.00 0 0 0 161.40 184.93 Z" fill="#2fd464" fill-opacity="0.13"/><path d="M178.42 218.96 A104.00 104.00 0 0 1 77.58 218.96 L95.03 187.47 A68.00 68.00 0 0 0 160.97 187.47 Z" fill="#2fd464" fill-opacity="1"/><path d="M57.62 207.27 A106.00 106.00 0 0 1 24.47 105.24 L63.54 113.83 A66.00 66.00 0 0 0 84.18 177.35 Z" fill="#0a84ff" fill-opacity="0.13"/><path d="M57.07 204.06 A104.00 104.00 0 0 1 25.91 108.16 L61.25 115.02 A68.00 68.00 0 0 0 81.62 177.73 Z" fill="#0a84ff" fill-opacity="1"/><path d="M30.87 85.56 A106.00 106.00 0 0 1 117.66 22.51 L121.56 62.31 A66.00 66.00 0 0 0 67.52 101.58 Z" fill="#a855f7" fill-opacity="0.13"/><path d="M33.74 84.05 A104.00 104.00 0 0 1 115.33 24.78 L119.71 60.51 A68.00 68.00 0 0 0 66.37 99.26 Z" fill="#a855f7" fill-opacity="1"/>
+
+  <!-- The lit hub: the ring's colours read as a dial until something in the middle is clearly emitting. -->
+  <circle cx="128" cy="128" r="34" fill="#ffffff" fill-opacity=".08"/>
+  <circle cx="128" cy="128" r="24" fill="#ffffff" fill-opacity=".92"/>
+  <circle cx="120" cy="120" r="8" fill="#ffffff"/>
+</svg>

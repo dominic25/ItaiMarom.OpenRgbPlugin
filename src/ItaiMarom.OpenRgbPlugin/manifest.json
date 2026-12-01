@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.macro-deck.app/plugin-manifest-v1.schema.json",
+  "manifestVersion": 1,
+  "id": "com.itaimarom.openrgb",
+  "name": "OpenRGB Plugin",
+  "version": "1.0.17",
+  "description": "Controls OpenRGB lighting from Macro Deck: profiles, colors, effects, brightness and music-synced ambient lighting over the OpenRGB SDK.",
+  "icon": "Assets/icon.svg",
+  "entrypoints": {
+    "win-x64": {
+      "executable": "runtimes/win-x64/ItaiMarom.OpenRgbPlugin.dll",
+      "runtime": {
+        "kind": "FrameworkDependent",
+        "dotnetVersion": "10.0"
+      }
+    },
+    "osx-arm64": {
+      "executable": "runtimes/osx-arm64/ItaiMarom.OpenRgbPlugin.dll",
+      "runtime": {
+        "kind": "FrameworkDependent",
+        "dotnetVersion": "10.0"
+      }
+    },
+    "linux-x64": {
+      "executable": "runtimes/linux-x64/ItaiMarom.OpenRgbPlugin.dll",
+      "runtime": {
+        "kind": "FrameworkDependent",
+        "dotnetVersion": "10.0"
+      }
+    }
+  },
+  "publisher": {
+    "name": "ItaiMarom"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/dominic25/ItaiMarom.OpenRgbPlugin",
+  "compatibility": {
+    "macroDeck": ">=3.0.0-0"
+  },
+  "ai": {
+    "interaction": false,
+    "generatedContent": false,
+    "generatedAssets": true
+  }
+}

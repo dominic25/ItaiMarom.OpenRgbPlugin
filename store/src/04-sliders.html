@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+<div class="glow" style="width:880px;height:880px;left:960px;top:520px"></div>
+
+<div style="position:absolute;left:110px;top:120px">
+  <div class="kicker">Sliders and music</div>
+  <h1 class="small">One slider,<br><span class="accent">the whole rig dims</span></h1>
+  <ul class="bullets">
+    <li><b>openrgb_brightness</b> and <b>openrgb_speed</b> are writable variables: drop a Slider widget on the deck and bind it, no action needed.</li>
+    <li>Writes are debounced, so dragging the slider does not flood the LED stream.</li>
+    <li><b>Album art sync</b> follows the dominant colour of the track playing on the machine - Macro Deck's music integrations already report it, so nothing is decoded twice.</li>
+    <li><b>Flash alert</b> pulses a colour and restores what was there, without blocking the deck.</li>
+  </ul>
+  <p class="note" style="width:640px">Brightness is set on the hardware where the mode supports it, with protocol 3 or newer; older servers get an issue card instead of a slider that does nothing.</p>
+</div>
+
+<div class="strip" style="left:820px;top:330px;width:1010px">
+  <img src="img/row-top.png" alt="Top row of the deck: a lights toggle, a brightness slider and an alert tile">
+</div>
+</body>
+</html>

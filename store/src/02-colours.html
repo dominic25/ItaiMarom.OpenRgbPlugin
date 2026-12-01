@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid"></div>
+<div class="glow" style="width:880px;height:880px;left:1000px;top:80px"></div>
+
+<div style="position:absolute;left:110px;top:120px">
+  <div class="kicker">Colours and profiles</div>
+  <h1 class="small">Tap a colour,<br><span class="accent">the case follows</span></h1>
+  <ul class="bullets">
+    <li><b>Set colour</b> over every device, one device, one zone or one segment - with an optional fade.</li>
+    <li><b>Load, cycle and save</b> profiles from the deck; a button stays lit while its profile is the active one.</li>
+    <li><b>Hardware effects</b> with brightness, speed and direction, on the modes that support them.</li>
+    <li>Buttons carry a <b>live swatch</b> of what the LEDs are actually showing, even when OpenRGB was changed somewhere else.</li>
+  </ul>
+  <p class="note" style="width:640px">Every write is read back from OpenRGB. If a device keeps fewer LEDs than asked for, the button says so instead of pretending it worked.</p>
+</div>
+
+<div class="strip" style="left:820px;top:300px;width:1010px">
+  <img src="img/row-colour.png" alt="Colour tiles: red, amber, lime, violet, and a next profile tile">
+</div>
+<div class="strip" style="left:820px;top:560px;width:1010px">
+  <img src="img/row-effects.png" alt="Effects tiles: stop effects, restart effects, save effects-off profile, album art and stop album art">
+</div>
+</body>
+</html>
