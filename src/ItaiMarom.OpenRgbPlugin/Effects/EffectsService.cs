@@ -133,27 +133,41 @@ public sealed class EffectsService(OpenRgbConnectionManager connections, ILogger
 			await connection.InitializeAsync(cancellationToken).ConfigureAwait(false);
 		}
 
-		if (remaining.Length > 0 && connection.Profiles.Contains(QuietProfileName, StringComparer.OrdinalIgnoreCase))
+		if (remaining.Length > 0)
 		{
-			// The quiet profile stops every page, duplicates included, and keeps the pages themselves.
+			// The quiet profile stops every page, duplicates included. Loading goes by name, not by the
+			// server's cached list, so it is attempted whenever an effect survived a per-name stop.
 			var wasShowing = connection.ActiveProfile;
-			await connection.LoadProfileAsync(QuietProfileName, cancellationToken).ConfigureAwait(false);
 
-			if (!string.IsNullOrWhiteSpace(wasShowing))
+			try
 			{
-				_stoppedViaProfile[connection.Endpoint.Alias] = wasShowing;
+				await connection.LoadProfileAsync(QuietProfileName, cancellationToken).ConfigureAwait(false);
+
+				if (!string.IsNullOrWhiteSpace(wasShowing))
+				{
+					_stoppedViaProfile[connection.Endpoint.Alias] = wasShowing;
+				}
+
+				after = await ReadEffectsAsync(connection, plugin, cancellationToken).ConfigureAwait(false);
+				remaining = after.Where(effect => effect.Enabled)
+					.Select(effect => string.IsNullOrEmpty(effect.Name) ? "(unnamed effect)" : effect.Name)
+					.ToArray();
+
+				_logger.Information(
+					"Loaded the quiet profile {Profile} on {Server}; {Remaining} effect(s) still running.",
+					QuietProfileName,
+					connection.Endpoint.Alias,
+					remaining.Length);
 			}
-
-			after = await ReadEffectsAsync(connection, plugin, cancellationToken).ConfigureAwait(false);
-			remaining = after.Where(effect => effect.Enabled)
-				.Select(effect => string.IsNullOrEmpty(effect.Name) ? "(unnamed effect)" : effect.Name)
-				.ToArray();
-
-			_logger.Information(
-				"Loaded the quiet profile {Profile} on {Server}; {Remaining} effect(s) still running.",
-				QuietProfileName,
-				connection.Endpoint.Alias,
-				remaining.Length);
+			catch (OpenRgbConnectionException exception)
+			{
+				// No quiet profile saved yet: report what the per-name stops achieved.
+				_logger.Debug(
+					"No quiet profile {Profile} on {Server}: {Reason}",
+					QuietProfileName,
+					connection.Endpoint.Alias,
+					exception.Message);
+			}
 		}
 
 		_suspended[connection.Endpoint.Alias] = targets;
@@ -174,22 +188,33 @@ public sealed class EffectsService(OpenRgbConnectionManager connections, ILogger
 	{
 		if (!connection.Profiles.Contains(profileName, StringComparer.OrdinalIgnoreCase))
 		{
+			// A profile saved over the SDK is not in the server's cached list until it rescans, and the list
+			// is not what loading uses: the load goes by name. Ask for a fresh list, then try anyway.
 			await connection.InitializeAsync(cancellationToken).ConfigureAwait(false);
 		}
 
-		if (!connection.Profiles.Contains(profileName, StringComparer.OrdinalIgnoreCase))
-		{
-			return new EffectStopResult([], [$"profile {profileName} not found"]);
-		}
-
 		var wasShowing = connection.ActiveProfile;
-		await connection.LoadProfileAsync(profileName, cancellationToken).ConfigureAwait(false);
+
+		try
+		{
+			await connection.LoadProfileAsync(profileName, cancellationToken).ConfigureAwait(false);
+		}
+		catch (OpenRgbConnectionException exception)
+		{
+			return new EffectStopResult([], [$"profile {profileName}: {exception.Message}"]);
+		}
 
 		if (!string.IsNullOrWhiteSpace(wasShowing) &&
 			!string.Equals(wasShowing, profileName, StringComparison.OrdinalIgnoreCase))
 		{
 			_stoppedViaProfile[connection.Endpoint.Alias] = wasShowing;
 		}
+
+		// Registered even with no names, so Resume knows this server was stopped and can put the profile back.
+		_suspended[connection.Endpoint.Alias] = [profileName];
+
+		// The effects plugin rebuilds its pages off the load; reading straight away catches the old list.
+		await Task.Delay(TimeSpan.FromMilliseconds(250), cancellationToken).ConfigureAwait(false);
 
 		var plugin = await FindPluginAsync(connection, cancellationToken).ConfigureAwait(false);
 		var after = plugin is null
@@ -219,13 +244,19 @@ public sealed class EffectsService(OpenRgbConnectionManager connections, ILogger
 			return;
 		}
 
-		if (_stoppedViaProfile.TryRemove(connection.Endpoint.Alias, out var wasShowing) &&
-			connection.Profiles.Contains(wasShowing, StringComparer.OrdinalIgnoreCase))
+		if (_stoppedViaProfile.TryRemove(connection.Endpoint.Alias, out var wasShowing))
 		{
 			// Reloading the profile that was showing restores its effects, with their own configuration.
-			await connection.LoadProfileAsync(wasShowing, cancellationToken).ConfigureAwait(false);
-			_logger.Information("Restored profile {Profile} on {Server}.", wasShowing, connection.Endpoint.Alias);
-			return;
+			try
+			{
+				await connection.LoadProfileAsync(wasShowing, cancellationToken).ConfigureAwait(false);
+				_logger.Information("Restored profile {Profile} on {Server}.", wasShowing, connection.Endpoint.Alias);
+				return;
+			}
+			catch (OpenRgbConnectionException exception)
+			{
+				_logger.Debug("Could not restore profile {Profile}: {Reason}", wasShowing, exception.Message);
+			}
 		}
 
 		var plugin = await FindPluginAsync(connection, cancellationToken).ConfigureAwait(false);

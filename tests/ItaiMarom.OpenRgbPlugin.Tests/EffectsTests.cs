@@ -155,7 +155,7 @@ public sealed class EffectsTests
 	}
 
 	[Test]
-	public async Task Saving_the_effects_off_profile_succeeds_when_nothing_was_running()
+	public async Task Saving_the_effects_off_profile_copies_the_active_profile_with_every_effect_off()
 	{
 		await using var fixture = await EffectsFixture.StartAsync(withEffectsPlugin: true);
 
@@ -165,12 +165,22 @@ public sealed class EffectsTests
 
 		try
 		{
-			// OpenRGB writes the profile as it stands: effects already stopped, so every AutoStart is false.
+			// The profile that is showing carries four pages; the effects plugin's own save would write one.
 			File.WriteAllText(
-				Path.Combine(directory.FullName, QuietProfile.Name + ".json"),
+				Path.Combine(directory.FullName, "Blood Moon.json"),
 				"""
-				{"plugins":{"OpenRGB Effects Plugin":{"Effects":[{"Name":"Swap","AutoStart":false}]}}}
+				{"profile_name":"Blood Moon","plugins":{"OpenRGB Effects Plugin":{"Effects":[
+					{"EffectClassName":"CustomGradientWave","AutoStart":true},
+					{"EffectClassName":"CustomGradientWave","AutoStart":true},
+					{"EffectClassName":"Breathing","AutoStart":true},
+					{"EffectClassName":"Fill","AutoStart":true}]}}}
 				""");
+
+			fixture.Server.Profiles.Add("Blood Moon");
+			fixture.Server.ActiveProfile = "Blood Moon";
+
+			// The connection reads the active profile once, so it has to ask again after the server changes.
+			await fixture.Fixture.Connections.Resolve("local")!.InitializeAsync(CancellationToken.None);
 
 			var executor = new Actions.SaveEffectsOffProfileAction(fixture.Fixture.Connections).CreateExecutor();
 			var result = await executor.ExecuteAsync(new ActionExecutionContext
@@ -179,42 +189,14 @@ public sealed class EffectsTests
 			});
 
 			Assert.That(result.Status, Is.EqualTo(ActionResultStatus.Succeeded));
-		}
-		finally
-		{
-			Environment.SetEnvironmentVariable(QuietProfile.DirectoryVariable, previous);
-			directory.Delete(true);
-		}
-	}
 
-	[Test]
-	public async Task Saving_the_effects_off_profile_clears_autostart_in_the_file()
-	{
-		await using var fixture = await EffectsFixture.StartAsync(withEffectsPlugin: true);
+			var written = System.Text.Json.Nodes.JsonNode.Parse(
+				File.ReadAllText(Path.Combine(directory.FullName, QuietProfile.Name + ".json")))!;
+			var pages = written["plugins"]!["OpenRGB Effects Plugin"]!["Effects"]!.AsArray();
 
-		var directory = Directory.CreateTempSubdirectory("openrgb-profiles");
-		var previous = Environment.GetEnvironmentVariable(QuietProfile.DirectoryVariable);
-		Environment.SetEnvironmentVariable(QuietProfile.DirectoryVariable, directory.FullName);
-
-		try
-		{
-			File.WriteAllText(
-				Path.Combine(directory.FullName, QuietProfile.Name + ".json"),
-				"""
-				{"plugins":{"OpenRGB Effects Plugin":{"Effects":[{"Name":"Swap","AutoStart":true}]}}}
-				""");
-
-			var executor = new Actions.SaveEffectsOffProfileAction(fixture.Fixture.Connections).CreateExecutor();
-			var result = await executor.ExecuteAsync(new ActionExecutionContext
-			{
-				Parameters = new Dictionary<string, object> { ["server"] = "local" },
-			});
-
-			Assert.That(result.Status, Is.EqualTo(ActionResultStatus.Succeeded));
-			Assert.That(fixture.Server.SavedProfiles, Does.Contain(QuietProfile.Name));
-
-			var saved = File.ReadAllText(Path.Combine(directory.FullName, QuietProfile.Name + ".json"));
-			Assert.That(saved, Does.Contain("\"AutoStart\": false"));
+			Assert.That(pages.Count, Is.EqualTo(4), "every page has to survive, or loading the copy deletes them");
+			Assert.That(pages.All(page => page!["AutoStart"]!.GetValue<bool>() == false), Is.True);
+			Assert.That(written["profile_name"]!.GetValue<string>(), Is.EqualTo(QuietProfile.Name));
 		}
 		finally
 		{

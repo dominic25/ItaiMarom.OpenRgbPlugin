@@ -110,6 +110,34 @@ public static class QuietProfile
 		return new AutoStartResult(effectsSeen, cleared);
 	}
 
+	/// <summary>
+	/// Writes <see cref="Name"/> as a copy of another profile with every effect set not to start, and returns
+	/// how many entries the copy carries.
+	/// </summary>
+	/// <remarks>
+	/// The copy is taken from a profile that already holds the pages, never from the server's own save: the
+	/// effects plugin's SaveProfile writes the page selected in its editor rather than the pages that are
+	/// running, so a profile saved that way loads back a single page and takes the rest with it.
+	/// </remarks>
+	public static int WriteQuietCopy(string path, string sourcePath)
+	{
+		var document = JsonNode.Parse(File.ReadAllText(sourcePath))
+			?? throw new InvalidOperationException($"{sourcePath} is not a profile.");
+
+		if (document is JsonObject root && root["profile_name"] is not null)
+		{
+			root["profile_name"] = Path.GetFileNameWithoutExtension(path);
+		}
+
+		var result = ClearAutoStart(document);
+
+		File.WriteAllText(
+			path,
+			document.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+
+		return result.Effects;
+	}
+
 	/// <summary>Rewrites a profile file in place with every effect set not to start.</summary>
 	public static AutoStartResult ClearAutoStartInFile(string path)
 	{

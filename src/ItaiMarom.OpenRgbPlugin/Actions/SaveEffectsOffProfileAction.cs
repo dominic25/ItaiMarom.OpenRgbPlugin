@@ -8,8 +8,9 @@ using MacroDeck.Sdk.Actions;
 namespace ItaiMarom.OpenRgbPlugin.Actions;
 
 /// <summary>
-/// Saves the profile that Stop OpenRGB effects falls back to when the effects plugin will not stop every
-/// page by name. It has to be saved while nothing is running, so the action refuses to bake effects in.
+/// Writes the profile that Stop OpenRGB effects loads to stop every page. It is a copy of the profile that
+/// is showing, with every effect marked as not starting: the effects plugin's own save records the page
+/// selected in its editor, not the pages that run, so saving one that way loses the rest on the next load.
 /// </summary>
 public sealed class SaveEffectsOffProfileAction(OpenRgbConnectionManager connections)
 	: OpenRgbAction(connections)
@@ -41,28 +42,31 @@ public sealed class SaveEffectsOffProfileAction(OpenRgbConnectionManager connect
 				return ActionResult.Failed(ActionErrorCodes.NotConnected, Strings.Errors.ServerOffline(connection.Endpoint.Address));
 			}
 
+			var directory = QuietProfile.ProfileDirectory();
+			var active = connection.ActiveProfile;
+
+			if (string.IsNullOrWhiteSpace(active))
+			{
+				return ActionResult.Failed(ActionErrorCodes.InvalidParameter, Strings.Actions.SaveEffectsOffProfile.NoActiveProfile());
+			}
+
+			var source = QuietProfile.ProfilePath(directory, active);
+
+			if (!File.Exists(source))
+			{
+				return ActionResult.Accepted(Strings.Actions.SaveEffectsOffProfile.FileMissing(source));
+			}
+
 			try
 			{
-				// Saving stores the effects exactly as they run now; the file is then rewritten so that
-				// loading it starts none of them. That profile is the plugin's only global stop.
-				await connection.SaveProfileAsync(QuietProfile.Name, context.CancellationToken).ConfigureAwait(false);
+				var pages = QuietProfile.WriteQuietCopy(QuietProfile.ProfilePath(directory, QuietProfile.Name), source);
 
-				var path = QuietProfile.ProfilePath(QuietProfile.ProfileDirectory(), QuietProfile.Name);
-
-				if (!File.Exists(path))
+				if (pages == 0)
 				{
-					return ActionResult.Accepted(Strings.Actions.SaveEffectsOffProfile.FileMissing(path));
-				}
-
-				var result = QuietProfile.ClearAutoStartInFile(path);
-
-				if (!result.HasEffects)
-				{
-					// No effects plugin data in the profile: loading it would clear the effects pages too.
+					// Without the effects plugin section the copy would clear every page when loaded.
 					return ActionResult.Failed(ActionErrorCodes.InvalidParameter, Strings.Actions.SaveEffectsOffProfile.NothingToClear());
 				}
 
-				// Nothing running when it was saved is the ideal case, not a failure.
 				return ActionResult.Success();
 			}
 			catch (OpenRgbConnectionException exception)

@@ -186,7 +186,16 @@ public sealed class FakeOpenRgbServer : IAsyncDisposable
 				return null;
 
 			case 152:
-				ActiveProfile = Encoding.UTF8.GetString(body).TrimEnd('\0');
+				var requested = Encoding.UTF8.GetString(body).TrimEnd('\0');
+
+				// OpenRGB loads by name and finds nothing for a profile that does not exist, which is what a
+				// plugin sees when it asks for a quiet profile nobody has saved yet.
+				if (!Profiles.Contains(requested, StringComparer.OrdinalIgnoreCase))
+				{
+					return null;
+				}
+
+				ActiveProfile = requested;
 
 				// The effects plugin stops every effect when a lighting profile loads.
 				for (var index = 0; index < Effects.Count; index++)

@@ -481,4 +481,7 @@
   <data name="Actions.SaveEffectsOffProfile.NothingToClear" xml:space="preserve">
     <value>The saved profile does not contain any effect set to start, so there was nothing to turn off. Check that the OpenRGB Effects Plugin is installed on that server.</value>
   </data>
+  <data name="Actions.SaveEffectsOffProfile.NoActiveProfile" xml:space="preserve">
+    <value>OpenRGB reports no active profile, so there is nothing to copy the effects-off profile from. Load a profile first.</value>
+  </data>
 </root>
