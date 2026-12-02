@@ -550,18 +550,35 @@ public sealed class LightingService(
 		CancellationToken cancellationToken)
 	{
 		var overridden = new List<string>();
+		var wanted = Dim(expected);
 
 		foreach (var group in windows.GroupBy(window => window.Connection))
 		{
-			IReadOnlyList<OpenRgbDevice> fresh;
+			IReadOnlyList<OpenRgbDevice> fresh = [];
 
-			try
+			// The SDK write is fire-and-forget, so the read-back needs a moment: on a slow host the device
+			// still shows the previous frame for a few milliseconds, and calling that an override is a lie.
+			for (var attempt = 0; attempt < 5; attempt++)
 			{
-				fresh = await group.Key.Client.GetDevicesAsync(cancellationToken).ConfigureAwait(false);
-			}
-			catch (OpenRgbConnectionException)
-			{
-				continue;
+				try
+				{
+					fresh = await group.Key.Client.GetDevicesAsync(cancellationToken).ConfigureAwait(false);
+				}
+				catch (OpenRgbConnectionException)
+				{
+					fresh = [];
+					break;
+				}
+
+				if (fresh.Count > 0 && group.All(window => ShowsExpected(fresh, window, wanted)))
+				{
+					break;
+				}
+
+				if (attempt < 4)
+				{
+					await Task.Delay(80, cancellationToken).ConfigureAwait(false);
+				}
 			}
 
 			foreach (var window in group)
@@ -575,7 +592,7 @@ public sealed class LightingService(
 
 				var start = Math.Clamp(window.FirstLed, 0, device.Colors.Count);
 				var length = Math.Clamp(window.LedCount, 0, device.Colors.Count - start);
-				var kept = device.Colors.Skip(start).Take(length).Count(color => color == Dim(expected));
+				var kept = device.Colors.Skip(start).Take(length).Count(color => color == wanted);
 
 				// Every LED has to show the colour: a fade has finished by the time this runs, so anything
 				// else means something repainted the device after the write.
@@ -587,6 +604,21 @@ public sealed class LightingService(
 		}
 
 		return overridden;
+	}
+
+	private static bool ShowsExpected(IReadOnlyList<OpenRgbDevice> devices, LedWindow window, RgbColor expected)
+	{
+		var device = devices.FirstOrDefault(candidate => candidate.Index == window.Device.Index);
+
+		if (device is null)
+		{
+			return false;
+		}
+
+		var start = Math.Clamp(window.FirstLed, 0, device.Colors.Count);
+		var length = Math.Clamp(window.LedCount, 0, device.Colors.Count - start);
+
+		return length == 0 || device.Colors.Skip(start).Take(length).All(color => color == expected);
 	}
 
 	/// <summary>

@@ -137,7 +137,7 @@ public sealed class EffectsService(OpenRgbConnectionManager connections, ILogger
 		{
 			// The quiet profile stops every page, duplicates included. Loading goes by name, not by the
 			// server's cached list, so it is attempted whenever an effect survived a per-name stop.
-			var wasShowing = connection.ActiveProfile;
+			var wasShowing = await connection.ReadActiveProfileAsync(cancellationToken).ConfigureAwait(false);
 
 			try
 			{
@@ -193,7 +193,7 @@ public sealed class EffectsService(OpenRgbConnectionManager connections, ILogger
 			await connection.InitializeAsync(cancellationToken).ConfigureAwait(false);
 		}
 
-		var wasShowing = connection.ActiveProfile;
+		var wasShowing = await connection.ReadActiveProfileAsync(cancellationToken).ConfigureAwait(false);
 
 		try
 		{

@@ -21,6 +21,18 @@ public sealed class PluginIntegrationTests
 		PluginTestHarness.Create(builder => Composition.Register(builder)
 			.UseLocalization(Strings.LocalizationCatalog));
 
+	/// <summary>
+	/// Connected is not ready: the device list arrives with the first read, so a test that acts before it
+	/// lands finds no window and fails on a slow runner only.
+	/// </summary>
+	private static Task<bool> WaitForDevicesAsync(PluginTestHarness harness)
+	{
+		return Wait.UntilAsync(
+			() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().Connections
+				.Any(connection => connection.IsConnected && connection.Devices.Count > 0),
+			TimeSpan.FromSeconds(10));
+	}
+
 	private static void SeedServer(PluginTestHarness harness, int port)
 	{
 		var entry = harness.Context.Config.AddEntry("local");
@@ -99,7 +111,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		var integration = harness.Services.GetRequiredService<PluginIntegration>();
 
@@ -123,7 +135,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		var outcome = await harness.Actions.ExecuteAsync(
 			"toggle-lights",
@@ -149,7 +161,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		var state = await harness.Actions.GetActionStateAsync(
 			"toggle-lights",
@@ -168,7 +180,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		var parameters = new Dictionary<string, object?> { ["server"] = "local", ["scope"] = "all" };
 		var integration = harness.Services.GetRequiredService<PluginIntegration>();
@@ -197,7 +209,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		await harness.Actions.ExecuteAsync(
 			"set-color",
@@ -231,7 +243,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		var options = await harness.Actions.GetOptionsAsync("set-mode", "device", null, new Dictionary<string, object?>());
 
@@ -267,7 +279,7 @@ public sealed class PluginIntegrationTests
 		await using var harness = CreateHarness();
 		SeedServer(harness, fake.Port);
 		await harness.InitializeIntegrationsAsync();
-		await Wait.UntilAsync(() => harness.Services.GetRequiredService<OpenRgbConnectionManager>().IsConnected, TimeSpan.FromSeconds(5));
+		await WaitForDevicesAsync(harness);
 
 		var integration = harness.Services.GetRequiredService<PluginIntegration>();
 		var result = await integration.SetValueAsync("brightness", 40);

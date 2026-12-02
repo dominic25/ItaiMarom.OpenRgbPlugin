@@ -136,6 +136,31 @@ public sealed class OpenRgbConnection : IDisposable
 		Changed?.Invoke(this, EventArgs.Empty);
 	}
 
+	/// <summary>
+	/// The profile the server says is showing, read rather than remembered. The cached value is fine for a
+	/// label; it is not good enough to decide what to put back after a profile switch, because the cache
+	/// only moves when a refresh happens to run.
+	/// </summary>
+	public async Task<string?> ReadActiveProfileAsync(CancellationToken cancellationToken)
+	{
+		try
+		{
+			var active = await Client.GetActiveProfileAsync(cancellationToken).ConfigureAwait(false);
+
+			if (!string.IsNullOrWhiteSpace(active))
+			{
+				ActiveProfile = active;
+				return active;
+			}
+		}
+		catch (OpenRgbConnectionException exception)
+		{
+			_logger.Debug("Reading the active profile failed: {Reason}", exception.Message);
+		}
+
+		return ActiveProfile;
+	}
+
 	public async Task LoadProfileAsync(string profileName, CancellationToken cancellationToken)
 	{
 		await Client.LoadProfileAsync(profileName, cancellationToken).ConfigureAwait(false);

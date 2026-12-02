@@ -58,7 +58,7 @@ public sealed class EffectsTests
 		var outcome = await fixture.Lighting.SetColorAsync(
 			"local", TargetScope.All, -1, -1, -1, new RgbColor(255, 0, 0), TimeSpan.Zero, CancellationToken.None);
 
-		Assert.That(outcome.Succeeded, Is.True);
+		Assert.That(outcome.Succeeded, Is.True, outcome.Error);
 		Assert.That(fixture.Server.StoppedEffects, Is.Empty);
 		Assert.That(fixture.Server.LedWrites, Is.Not.Empty);
 	}
@@ -95,10 +95,15 @@ public sealed class EffectsTests
 	{
 		await using var fixture = await EffectsFixture.StartAsync(withEffectsPlugin: true);
 
-		await fixture.Fixture.Effects.StopAllAsync("local", CancellationToken.None);
+		var stopped = await fixture.Fixture.Effects.StopAllAsync("local", CancellationToken.None);
+		Assert.That(stopped.Stopped, Is.EqualTo(_breathingOnly), "the stop has to record what it took down");
+
 		await fixture.Fixture.Effects.ResumeAsync("local", CancellationToken.None);
 
-		Assert.That(fixture.Server.StartedEffects, Does.Contain("Breathing"));
+		Assert.That(
+			await Wait.UntilAsync(() => fixture.Server.StartedEffects.Contains("Breathing"), TimeSpan.FromSeconds(2)),
+			Is.True,
+			$"resume started: [{string.Join(", ", fixture.Server.StartedEffects)}]");
 		Assert.That(fixture.Server.Effects.All(effect => effect.Enabled), Is.True);
 	}
 
@@ -112,6 +117,10 @@ public sealed class EffectsTests
 		fixture.Server.Profiles.Add(EffectsService.QuietProfileName);
 		fixture.Server.ActiveProfile = "Blood Moon";
 		fixture.Server.Profiles.Add("Blood Moon");
+
+		// The connection caches the active profile, so it has to read it once it is set, or the resume has
+		// no profile to put back and the test measures the fixture rather than the plugin.
+		await fixture.Fixture.Connections.Resolve("local")!.InitializeAsync(CancellationToken.None);
 
 		var result = await fixture.Fixture.Effects.StopAllAsync("local", CancellationToken.None);
 
@@ -312,9 +321,13 @@ public sealed class EffectsTests
 
 			await connections.ConfigureAsync([new ServerEndpoint("local", "127.0.0.1", server.Port, true)], CancellationToken.None);
 
-			if (!await Wait.UntilAsync(() => connections.IsConnected, TimeSpan.FromSeconds(5)))
+			// Connected is not ready: the device list arrives with the first read, and a test that writes
+			// before it lands resolves no window at all - which only shows up on a slow runner.
+			if (!await Wait.UntilAsync(
+				() => connections.Connections.Any(connection => connection.IsConnected && connection.Devices.Count > 0),
+				TimeSpan.FromSeconds(10)))
 			{
-				throw new InvalidOperationException("The fake server never connected.");
+				throw new InvalidOperationException("The fake server never reported a device.");
 			}
 
 			return new EffectsHarness(connections, effects, lighting, transitions);

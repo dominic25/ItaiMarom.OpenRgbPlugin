@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "com.itaimarom.openrgb",
   "name": "OpenRGB Plugin",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "Controls OpenRGB lighting from Macro Deck: profiles, colors, effects, brightness and music-synced ambient lighting over the OpenRGB SDK.",
   "icon": "Assets/icon.svg",
   "entrypoints": {
